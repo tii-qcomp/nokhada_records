@@ -1,0 +1,441 @@
+{
+  "$defs": {
+    "FileEntry": {
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "title": "Path",
+          "type": "string"
+        },
+        "role": {
+          "default": "other",
+          "enum": [
+            "raw",
+            "processed",
+            "figure",
+            "platform",
+            "results",
+            "updates",
+            "native",
+            "other"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "media_type": {
+          "default": "application/octet-stream",
+          "title": "Media Type",
+          "type": "string"
+        },
+        "size": {
+          "default": 0,
+          "title": "Size",
+          "type": "integer"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Target"
+        },
+        "alt": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Alt",
+          "type": "object"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "FileEntry",
+      "type": "object"
+    },
+    "Location": {
+      "additionalProperties": true,
+      "description": "Where the record is: ``path`` is POSIX and relative to the records root.",
+      "properties": {
+        "root": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Root"
+        },
+        "path": {
+          "title": "Path",
+          "type": "string"
+        }
+      },
+      "required": [
+        "path"
+      ],
+      "title": "Location",
+      "type": "object"
+    },
+    "NativeRef": {
+      "additionalProperties": true,
+      "description": "Where the stack's own files live (informational; the record is self-contained).",
+      "properties": {
+        "id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Id"
+        },
+        "path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Path"
+        },
+        "extra": {
+          "additionalProperties": true,
+          "title": "Extra",
+          "type": "object"
+        }
+      },
+      "title": "NativeRef",
+      "type": "object"
+    },
+    "ResultsInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "default": "results/results.json",
+          "title": "Path",
+          "type": "string"
+        },
+        "n_rows": {
+          "default": 0,
+          "title": "N Rows",
+          "type": "integer"
+        }
+      },
+      "title": "ResultsInfo",
+      "type": "object"
+    },
+    "UpdatesInfo": {
+      "additionalProperties": true,
+      "properties": {
+        "path": {
+          "default": "updates.json",
+          "title": "Path",
+          "type": "string"
+        },
+        "n": {
+          "default": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "attribution": {
+          "default": "none",
+          "enum": [
+            "explicit",
+            "connector",
+            "diff",
+            "task",
+            "run",
+            "none"
+          ],
+          "title": "Attribution",
+          "type": "string"
+        }
+      },
+      "title": "UpdatesInfo",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "stack": {
+      "default": "generic",
+      "title": "Stack",
+      "type": "string"
+    },
+    "stack_versions": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Stack Versions",
+      "type": "object"
+    },
+    "adapter": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Adapter"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "description": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Description"
+    },
+    "qpu": {
+      "title": "Qpu",
+      "type": "string"
+    },
+    "targets": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "status": {
+      "default": "unknown",
+      "enum": [
+        "success",
+        "failed",
+        "partial",
+        "unknown"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "error": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Error"
+    },
+    "started_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Started At"
+    },
+    "finished_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Finished At"
+    },
+    "duration_s": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Duration S"
+    },
+    "author": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Author"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Tags",
+      "type": "array"
+    },
+    "parameters": {
+      "additionalProperties": true,
+      "title": "Parameters",
+      "type": "object"
+    },
+    "native": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NativeRef"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "location": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Location"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "files": {
+      "items": {
+        "$ref": "#/$defs/FileEntry"
+      },
+      "title": "Files",
+      "type": "array"
+    },
+    "results": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/ResultsInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "updates": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UpdatesInfo"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "created_at": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Created At"
+    },
+    "persisted_by": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Persisted By"
+    },
+    "extra": {
+      "additionalProperties": true,
+      "title": "Extra",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "qpu"
+  ],
+  "title": "nokhada_records experiment record manifest",
+  "type": "object",
+  "$id": "https://tii.ae/nokhada_records/experiment_record.v1.json"
+}
