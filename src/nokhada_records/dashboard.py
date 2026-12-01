@@ -1,5 +1,5 @@
 """
-Talk to the calibration dashboard: register a record and push its parameter updates.
+Talk to Nokhada, the QPU Resource Management dashboard: register a record and push its parameter updates.
 
 Two REST calls, both authenticated with a write-capable personal token
 (``Authorization: Bearer qpumcp_...``), the same token the telemetry SDK uses:

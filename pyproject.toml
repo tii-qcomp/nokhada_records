@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name            = "nokhada-records"
 version         = "0.1.0"
-description     = "One common experiment record for QPU calibration experiments: publish Quantify / qibocal / Qualibrate (or any stack) runs, register them with the calibration dashboard and push the parameter updates as telemetry"
+description     = "One common experiment record for QPU calibration experiments: publish Quantify / qibocal / Qualibrate (or any stack) runs, register them with Nokhada, the QPU Resource Management dashboard and push the parameter updates as telemetry"
 readme          = "README.md"
 requires-python = ">=3.10"
 license         = { text = "Proprietary" }
