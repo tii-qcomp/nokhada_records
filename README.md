@@ -1,12 +1,15 @@
 # Nokhada Records
 
 When working with different stacks for Quantum Computing, you will end up with a vast array of 
-data stored in many different formats and st4rctures. Nokhada records is a small package that offers
+data stored in many different formats and st4rctures. Nokhada records is a low weigth package that offers
 one common **experiment record** for QPU calibration experiments, whatever stack ran them.
 `publish()` writes the record under the lab's records root, registers it with the calibration
 dashboard (when available) and pushes the parameters the experiment updated as telemetry. The record id becomes the
 dashboards' `experiment_id`, so every calibration value can be traced back to the experiment that
 produced it.
+
+The package ships with adapters for common experiment records including [Qibocal](https://github.com/qiboteam/qibocal), Quantify
+and Qualibrate.
 
 ## 1. Setup
 
