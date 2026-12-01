@@ -1,11 +1,12 @@
-# nokhada_records
+# Nokhada Records
 
-One common **experiment record** for QPU calibration experiments, whatever stack ran them.
+When working with different stacks for Quantum Computing, you will end up with a vast array of 
+data stored in many different formats and st4rctures. Nokhada records is a small package that offers
+one common **experiment record** for QPU calibration experiments, whatever stack ran them.
 `publish()` writes the record under the lab's records root, registers it with the calibration
-dashboard and pushes the parameters the experiment updated as telemetry. The record id becomes the
-dashboard's `experiment_id`, so every calibration value can be traced back to the experiment that
-produced it, and the dashboard's experiment viewer shows the record (figures, results, updates,
-platform state) without knowing anything about the stack.
+dashboard (when available) and pushes the parameters the experiment updated as telemetry. The record id becomes the
+dashboards' `experiment_id`, so every calibration value can be traced back to the experiment that
+produced it.
 
 ## 1. Setup
 
@@ -17,7 +18,7 @@ Tell `nokhada_records` where records go and how to reach the dashboard. The toke
 personal token** issued by a dashboard admin (Settings › API and MCP access › API) for your QPU:
 
 ```
-nokhada-records configure --root "\\192.168.128.40\characterization\0_quantum_data\05_records" \
+nokhada-records configure --root "\\shared_nas\characterization\0_quantum_data\05_records" \
                       --dashboard https://caldash:8765 --token qpumcp_... --qpu qpu191 --tz Asia/Dubai [--save-token]
 nokhada-records config                         # shows the resolved settings and where each one came from
 ```
